@@ -1,0 +1,57 @@
+schema_version: 1
+
+context:
+  version: "0.1.2"
+
+package:
+  name: lbscriptslegacy
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/l/lbscriptslegacy/LbScriptsLegacy-${{ version }}.tar.gz
+  sha256: 15b5594245407a8fde4a96ed2fece4809e987ad77b4c9f6c4e0648909841d801
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - getNightlyRefs=LbScriptsLegacy:getNightlyRefs
+      - Lbglimpse=LbScriptsLegacy:Lbglimpse
+
+requirements:
+  host:
+    - nose >=1.0
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools_scm
+    - setuptools
+  run:
+    - lbdevtools >=2.1.0
+    - lbnightlytools
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - LbScriptsLegacy
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - script:
+      - getNightlyRefs --help
+      - Lbglimpse --help
+
+about:
+  summary: Legacy commands and tools from LbScripts, to be removed in the future
+  license: GPL-3.0-or-later
+  license_file: LICENSE
+  homepage: https://gitlab.cern.ch/lhcb-core/LbScriptsLegacy
+  repository: https://gitlab.cern.ch/lhcb-core/LbScriptsLegacy
+
+extra:
+  recipe-maintainers:
+    - bcouturi
+    - chrisburr
