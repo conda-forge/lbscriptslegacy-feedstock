@@ -26,7 +26,7 @@ requirements:
     - setuptools_scm
     - setuptools
   run:
-    - lbdevtools
+    - lbdevtools >=2.1.0
     - lbnightlytools
     - python >={{ python_min }}
 

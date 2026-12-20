@@ -1,0 +1,3 @@
+python_min:
+  # LbDevTools >=2.1.0, the first without pkg_resources, needs Python 3.12
+  - "3.12"
